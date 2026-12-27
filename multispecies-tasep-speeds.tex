@@ -1,0 +1,601 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Ev}{\mathcal E}
+\newcommand{\KF}{K^{\mathrm F}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Almost sure particle speeds in the half-line multispecies TASEP}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the totally asymmetric simple exclusion process on the half-line with infinitely many colours, where a clock of rate $\alpha\in(0,1]$ at the wall changes the sign of the colour at the first site. We prove that almost surely every colour has an asymptotic speed. This proves a conjecture of Bufetov and Tian. The proof compares two one-species projections of the process that differ in a single particle, and follows the two paths that realise their height functions. It uses no exact formulas.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{d:1}%
+Let $\Z^*=\Z\setminus\{0\}$. A configuration $\eta$ assigns to each site $x\in\Z^*$ a colour $\eta(x)\in\Z^*$, bijectively, with $\eta(-x)=-\eta(x)$. Initially $\eta_0(x)=x$. For every $x\ge1$ a clock of rate one rings; if $\eta(x)<\eta(x+1)$, the colours at $x$ and $x+1$ are exchanged, and so are those at $-x-1$ and $-x$. A clock of rate $\alpha$ sits at the wall; if $\eta(-1)<\eta(1)$, the colours at $-1$ and $1$ are exchanged. All clocks are independent Poisson processes. We write $X_i(t)$ for the position of colour $i$ at time $t$, so that $X_{-i}=-X_i$ (Figure~\ref{fig:dyn}), and we put
+\[
+ c=\max\{0,1-2\alpha\}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.35cm,font=\small,
+ cpos/.style={circle,draw,fill=blue!14,minimum size=7.5mm,inner sep=0pt},
+ cneg/.style={circle,draw,fill=red!14,minimum size=7.5mm,inner sep=0pt}]
+ \draw[dashed,thick] (0,-0.45) -- (0,2.45);
+ \node[cneg] at (-3,2) {$-3$}; \node[cneg] at (-2,2) {$-2$}; \node[cneg] at (-1,2) {$-1$};
+ \node[cpos] at (1,2) {$1$}; \node[cpos] at (2,2) {$2$}; \node[cpos] at (3,2) {$3$};
+ \node[cneg] at (-3,1) {$-3$}; \node[cneg] at (-2,1) {$-1$}; \node[cneg] at (-1,1) {$-2$};
+ \node[cpos] at (1,1) {$2$}; \node[cpos] at (2,1) {$1$}; \node[cpos] at (3,1) {$3$};
+ \node[cneg] at (-3,0) {$-3$}; \node[cneg] at (-2,0) {$-1$}; \node[cpos] at (-1,0) {$2$};
+ \node[cneg] at (1,0) {$-2$}; \node[cpos] at (2,0) {$1$}; \node[cpos] at (3,0) {$3$};
+ \node[anchor=west] at (3.7,2) {start};
+ \node[anchor=west] at (3.7,1) {after the clock at site $1$};
+ \node[anchor=west] at (3.7,0) {after the wall clock};
+ \foreach \x in {-3,-2,-1,1,2,3} \node at (\x,-0.65) {$\x$};
+\end{tikzpicture}
+\caption{The dynamics. The dashed line is the wall. The left half is the mirror image of the right half with all signs reversed. In the last step the colour $2$ on the positive side becomes $-2$.}
+\label{fig:dyn}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $0<\alpha\le1$. Almost surely the limit
+\[
+ U_i=\lim_{t\to\infty}\frac{X_i(t)}{t}
+\]
+exists for every $i\in\Z^*$. Moreover $U_{-i}=-U_i$ and $|U_i|\in\{0\}\cup[c,1]$. Almost surely, if $0<|U_i|<1$, then $X_i(t)-U_it=O(t^{37/40})$, with a random implied constant.
+\end{theorem}
+
+Theorem~\ref{thm:main} proves Conjecture 1.5 of Bufetov and Tian \cite{BT}. They showed that $X_1(t)/t$ converges in distribution and found the limit law \cite[Theorem 1.6]{BT}; hence $U_1$ has that law. The exponent $37/40$ is not sharp.
+
+On the full line the corresponding statements are known. Amir, Angel and Valk\'o constructed the TASEP speed process \cite{AAV}, and Aggarwal, Corwin and Ghosal proved almost sure convergence of the speed for the partially asymmetric process \cite{ACG}. In half space the basic coupling has a description as a metric on paths that avoid Poisson points, which Dauvergne and Zhang use to construct the directed landscape \cite{DZ}. We use the discrete form of this description and prove the few facts needed. Fixed-time distributions of second-class particles on the half-line were studied by Chen \cite{Chen}.
+
+\paragraph{The idea.} Fix a particle. Record which sites carry a colour smaller than its colour, and which carry a colour smaller than or equal to it. These two one-species rows differ only at the particle. Each has a height function that can be written as a minimum over starting points at an earlier time $s$. A starting point chosen for the first row must lie to the left of the particle at time $s$, and one chosen for the second row must lie to the right. Both rows stay within a bounded distance of the row started from the empty half-line, whose height concentrates. This pins both starting points near one deterministic point, and therefore the particle too. Following the particle backwards in this way, one finds that its speed cannot keep oscillating.
+
+Sections \ref{sec:heights} and \ref{sec:conc} set up heights, paths and concentration. Section \ref{sec:shape} estimates the height from the empty half-line. Section \ref{sec:paths} brackets the particle, and Section \ref{sec:proof} proves the theorem.
+
+\section{Heights and paths}\label{sec:heights}
+
+\leavevmode\phantomsection\label{d:2}%
+By the symmetry $\eta(-x)=-\eta(x)$ it is enough to follow the sites $x\ge1$. We label clocks by sites. For $z\ge1$ the clock at $z$ is the one of the bond $(z,z+1)$, of rate one. The clock at $0$ is the wall clock. Seen from the positive side, a wall ring replaces the colour $\eta(1)$ by $-\eta(1)$ if $\eta(1)>0$.
+
+\leavevmode\phantomsection\label{d:3}%
+Let $\Lambda$ be either $\Z_{\ge0}$ (half-line) or $\Z$ (full line), and let $\Hc$ be the set of functions $h:\Lambda\to\Z$ with $|h(x+1)-h(x)|=1$ for all $x$. A ring at $z$ acts by the map $\Phi_z$ which replaces $h(z)$ by $1+\min h(w)$, the minimum over the neighbours $w$ of $z$ in $\Lambda$, and leaves other values unchanged. Then $\Phi_z h\in\Hc$, $\Phi_zh\ge h$, the map $\Phi_z$ is monotone and it commutes with adding integer constants. We let $\Ev_{s,t}h$ be the result of applying these maps at all rings in $(s,t]$, in time order. It is defined locally by Lemma~\ref{lem:chain}. It is monotone and commutes with constants, so it does not increase the supremum distance between two elements of $\Hc$; also $\Ev_{s,t}h\ge h$.
+
+\leavevmode\phantomsection\label{d:4}%
+A configuration $\xi\in\{0,1\}^{\Z_{\ge1}}$ of particles is encoded by a height $h\in\Hc$ with $h(x)-h(x-1)=1-2\xi(x)$. Under $\Ev_{0,t}$ this height encodes exclusion with particles jumping to the right, and on the half-line with particles entering at site $1$ at the rate of the wall clock. For $x\ge1$ the height at $x$ grows by two at each jump from $x$ to $x+1$, and on the half-line $h(0)$ grows by two at each entry (Figure~\ref{fig:height}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.75cm,font=\small]
+ \draw[->] (-0.4,0) -- (8.6,0) node[right] {$x$};
+ \draw[->] (-0.4,0) -- (-0.4,5) node[above] {$h$};
+ \draw[very thick,blue!70!black] (0,2)--(1,3)--(2,2)--(3,3)--(4,2)--(5,1)--(6,2)--(7,3)--(8,2);
+ \draw[very thick,dashed,red!75!black] (0,4)--(1,3);
+ \draw[very thick,dashed,red!75!black] (4,2)--(5,3)--(6,2);
+ \foreach \p in {(0,2),(1,3),(2,2),(3,3),(4,2),(5,1),(6,2),(7,3),(8,2)} \fill \p circle (1.4pt);
+ \fill[red!75!black] (0,4) circle (1.6pt); \fill[red!75!black] (5,3) circle (1.6pt);
+ \node[anchor=west] at (0.15,4.3) {wall ring};
+ \node at (5,3.55) {ring at $5$};
+ \foreach \x in {1.5,3.5,4.5,7.5} \fill (\x,-0.45) circle (3pt);
+ \foreach \x in {0.5,2.5,5.5,6.5} \draw (\x,-0.45) circle (3pt);
+ \foreach \x in {0,1,...,8} {\draw (\x,0.08)--(\x,-0.08); \node at (\x,-1.05) {$\x$};}
+\end{tikzpicture}
+\caption{A height and its particles (filled discs; open circles are holes). A ring raises a local minimum. At the wall, $h(0)$ is raised when site $1$ is empty, which injects a particle.}
+\label{fig:height}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:5}%
+A \emph{chain of length $m$} from $(x,t)$ down to time $s$ consists of times $t\ge r_1>\dots>r_m>s$ and sites $x=z_1,z_2,\dots,z_m$ with $|z_{k+1}-z_k|=1$, such that the clock at $z_k$ rings at time $r_k$.
+
+\begin{lemma}\label{lem:chain}
+Suppose all clock rates are at most one and put $d=t-s$. If there is no chain of length $m$ from $(x,t)$ down to $s$, then $\Ev_{s,t}h(x)$ is determined by the values of $h$ and the rings in $(s,t]$ at sites within distance less than $m$ of $x$. The probability that such a chain exists is at most $(2ed/m)^m$. In particular it is at most $e^{-2m}$ when $m\ge100d$.
+\end{lemma}
+
+\begin{proof}
+To compute the value at $(x,t)$, go back to the last ring at $x$, take one plus the minimum of the neighbouring values just before it, and repeat for each neighbour. A site with no earlier ring keeps its value at time $s$. Every branch of this recursion with $k$ rings is a chain of length $k$. For the probability, there are at most $2^{m-1}$ site sequences, and for each the expected number of ordered ring times is at most $d^m/m!$. Use $m!\ge(m/e)^m$.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:6}%
+The \emph{kernel} is the evolution of a wedge,
+\[
+ K_{s,t}(y,x)=\bigl(\Ev_{s,t}|\cdot-y|\bigr)(x),
+\]
+where $|\cdot-y|$ is the function $w\mapsto|w-y|$. We write $K$ on the half-line and $\KF$ on the full line. Since heights only increase, $K_{s,t}(y,x)\ge|x-y|$. It changes by at most one when $x$ or $y$ changes by one.
+
+\leavevmode\phantomsection\label{d:7}%
+The \emph{backtrack} of $h$ from $(x,t)$ runs backwards in time. It stays at its current site $z$ until the latest earlier ring at $z$, and then moves to a neighbour $w$ whose value just before that ring is one less than the value at $z$ just after it. It ends at some site $y$ at time $s$.
+
+\begin{lemma}\label{lem:var}
+For $h\in\Hc$,
+\[
+ \Ev_{s,t}h(x)=\min_{y\in\Lambda}\bigl[h(y)+K_{s,t}(y,x)\bigr],
+\]
+and the endpoint $y$ of the backtrack from $(x,t)$ attains the minimum. Consequently $K_{r,t}(y,x)\le K_{r,s}(y,w)+K_{s,t}(w,x)$ for $r<s<t$.
+\end{lemma}
+
+\begin{proof}
+Since $h\le h(y)+|\cdot-y|$, monotonicity gives ``$\le$'' for every $y$. Let the backtrack make $n$ moves and end at $y$. The value drops by exactly one at each move, so $\Ev_{s,t}h(x)=h(y)+n$. Along the same path the evolved wedge at $y$ grows by at most one at each move, since its new value at a ringing site is one plus the \emph{smallest} neighbouring value. It starts from zero, so $K_{s,t}(y,x)\le n$.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:8}%
+A \emph{path} from $y$ to $x$ on $[s,t]$ is a function $\gamma:[s,t]\to\Lambda$ with $\gamma(s)=y$, $\gamma(t)=x$ and finitely many steps of size one, none at a ring time. It \emph{avoids the rings} if $\gamma(r)\ne z$ whenever the clock at $z$ rings at time $r$. Its number of steps is its length.
+
+\begin{lemma}\label{lem:rev}
+Almost surely $K_{s,t}(y,x)$ is the least length of a path from $y$ to $x$ that avoids the rings. Consequently, for fixed $t$ the array $\bigl(K_{0,t}(y,x)\bigr)_{y,x}$ has the same law as the array $\bigl(K_{0,t}(x,y)\bigr)_{y,x}$.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the evolved wedge from $y$. Along an avoiding path, $W$ at the current position does not change at rings and grows by at most one at each step, so $K_{s,t}(y,x)$ is at most the length. For the converse apply Lemma~\ref{lem:var} to $h=|\cdot-y|$. Its backtrack, read forwards with each step placed just after the corresponding ring, goes from some $y'$ to $x$ in $n$ steps and avoids the rings, and $K_{s,t}(y,x)=|y'-y|+n$. Walk from $y$ to $y'$ just after time $s$, before any nearby ring. For the second statement reverse all ring times, $r\mapsto t-r$. This preserves their law and turns avoiding paths from $y$ to $x$ into avoiding paths from $x$ to $y$ (Figure~\ref{fig:path}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.1cm,font=\small]
+ \foreach \z in {0,...,5} {\draw[gray] (\z,0)--(\z,4); \node at (\z,-0.35) {$\z$};}
+ \foreach \z/\r in {0/1.0,0/2.9,1/1.7,2/0.5,2/2.7,3/1.5,4/0.9,4/2.0,5/2.4,5/3.6}
+   \draw[very thick,red!75!black] (\z-0.18,\r)--(\z+0.18,\r);
+ \draw[very thick,blue!70!black] (1,0)--(1,1.2)--(2,1.2)--(2,2.2)--(3,2.2)--(3,3.3)--(4,3.3)--(4,4);
+ \fill (1,0) circle (2pt); \fill (4,4) circle (2pt);
+ \node[anchor=east] at (0.92,0.22) {$y$};
+ \node[anchor=south] at (4,4.08) {$x$};
+ \draw[->] (-0.8,0.4)--(-0.8,3.6) node[midway,left] {time};
+\end{tikzpicture}
+\caption{A path from $y$ to $x$ that avoids the rings (short bars). Its length is the number of horizontal steps. Turning the picture upside down gives a path from $x$ to $y$ avoiding the reversed rings.}
+\label{fig:path}
+\end{figure}
+
+\section{Stationary rows and concentration}\label{sec:conc}
+
+\leavevmode\phantomsection\label{d:20}%
+\begin{lemma}\label{lem:prod}
+For $\varrho\in[0,1]$ the product Bernoulli measure of density $\varrho$ is invariant for exclusion on $\Z$, and for exclusion on the half-line with entry rate $\varrho$.
+\end{lemma}
+
+\begin{proof}
+The cases $\varrho\in\{0,1\}$ are clear. Otherwise take the finite interval $\{u,\dots,v\}$ with entry at $u$ at rate $\varrho$ and exit at $v$ at rate $1-\varrho$. Let $n_{10}$ and $n_{01}$ be the numbers of adjacent pairs of the indicated forms in $\eta$, and write $\eta_u,\eta_v\in\{0,1\}$ for the end occupations. Dividing by the product weight of $\eta$, the total flow into $\eta$ is $n_{01}+(1-\varrho)\eta_u+\varrho(1-\eta_v)$ and the flow out is $n_{10}+\varrho(1-\eta_u)+(1-\varrho)\eta_v$. Their difference is $n_{01}-n_{10}+\eta_u-\eta_v=0$. Now let $u=-L$, $v=L$ (full line) or $u=1$, $v=L$ (half-line) and $L\to\infty$. By Lemma~\ref{lem:chain} the law on a fixed window at time $t$ converges to that of the infinite system.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:9}%
+An event depending on a large parameter $t$ holds \emph{with high probability} if for every $M$ its failure probability is at most $C_Mt^{-M}$. For $p\in[-1,1]$ put $\varrho=(1-p)/2$ and
+\[
+ f(p)=\frac{1-p^2}{2}.
+\]
+Let $h^p_0\in\Hc$ encode independent occupations of density $\varrho$, with $h^p_0(0)=0$, and let $h^p_t=\Ev_{0,t}h^p_0$, where on the half-line the wall clock has rate $\varrho$.
+
+\begin{lemma}\label{lem:conc}
+For all $x\in\Lambda$ and $t\ge0$ we have $\E h^p_t(x)=px+tf(p)$. For every $A$, with high probability, simultaneously for all $x\in\Lambda$ with $|x|\le At$,
+\[
+ |h^p_0(x)-px|\le t^{3/5},\qquad |h^p_t(x)-px-tf(p)|\le 2t^{3/5}.
+\]
+The bounds on probabilities are uniform in $p$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:prod} the occupations stay Bernoulli of density $\varrho$. So the height at $x$ grows by two at rate $\varrho(1-\varrho)$, also at the wall, and $2\varrho(1-\varrho)=f(p)$. This gives the mean. The first bound is Hoeffding's inequality and a union bound.
+
+\leavevmode\phantomsection\label{d:10}%
+For the second, fix $x$, let $m=\lceil100t\rceil$, cut $(0,t]$ into $\lceil t\rceil$ equal \emph{slabs}, and let $B=\lceil\log^2(t+2)\rceil$. Let $\tilde h$ be the evolution that uses only rings within distance $m$ of $x$, and drops all of them in any slab in which one of these sites rings more than $B$ times. Then $\tilde h_t(x)=h^p_t(x)$ unless there is a chain of length $m$ or such a slab, which has probability smaller than any power of $t$. Also $|h^p_t(x)|$ and $|\tilde h_t(x)|$ are at most $|x|$ plus twice the number of rings at $x$, so by the Cauchy--Schwarz inequality $\E\tilde h_t(x)-\E h^p_t(x)\to0$. Now $\tilde h_t(x)$ is a function of $O(t)$ independent initial occupations and of the independent ring sets of the slabs. Changing one occupation changes it by at most $2$. Changing one slab changes the profile at the end of that slab by at most $2B$ in supremum norm, and later rings do not increase this. The bounded differences inequality gives
+\[
+ \Prob\bigl(|\tilde h_t(x)-\E\tilde h_t(x)|>t^{3/5}\bigr)\le 2\exp\bigl(-c_0\,t^{1/5}/B^2\bigr)
+\]
+for some $c_0>0$. Take a union bound over $x$.
+\end{proof}
+
+\section{The height from the empty half-line}\label{sec:shape}
+
+\leavevmode\phantomsection\label{d:11}%
+Define, for $z\in\mathbb R$ and, in the second case, $z\ge0$,
+\[
+ G(z)=\max_{|p|\le1}\bigl[f(p)+pz\bigr],\qquad g(z)=\max_{c\le p\le1}\bigl[f(p)+pz\bigr].
+\]
+Then $G(z)=(1+z^2)/2$ for $|z|\le1$ and $G(z)=|z|$ otherwise; $g=G$ on $[c,\infty)$, and $g(z)=f(c)+cz$ on $[0,c]$. Both are $1$-Lipschitz (Figure~\ref{fig:shape}). A direct computation gives, for $|p|\le1$,
+\begin{equation}\label{eq:gap}
+ G(z)-f(p)-pz=
+ \begin{cases}
+ (z-p)^2/2, & |z|\le1,\\
+ (1-p\,\mathrm{sgn}\,z)(|z|-1)+(\mathrm{sgn}\,z-p)^2/2, & |z|>1.
+ \end{cases}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=5cm,font=\small]
+ \draw[->] (0,0.25) -- (1.62,0.25) node[right] {$z$};
+ \draw[->] (0,0.25) -- (0,1.55);
+ \draw[very thick,blue!70!black] (0,0.42)--(0.4,0.58);
+ \draw[very thick,blue!70!black,domain=0.4:1,samples=40] plot (\x,{(1+\x*\x)/2});
+ \draw[very thick,blue!70!black] (1,1)--(1.5,1.5);
+ \draw[thick,dashed,red!75!black,domain=0:0.4,samples=20] plot (\x,{(1+\x*\x)/2});
+ \draw[dotted] (0.4,0.25)--(0.4,0.58); \draw[dotted] (1,0.25)--(1,1);
+ \node at (0.4,0.18) {$c$}; \node at (1,0.18) {$1$}; \node at (0,0.18) {$0$};
+ \node at (0.25,0.38) {$f(c)+cz$};
+ \node[anchor=east] at (0.72,0.92) {$(1+z^2)/2$};
+ \node[anchor=west] at (1.36,1.22) {$z$};
+ \node[anchor=south] at (0.07,0.54) {$G$};
+ \node[anchor=east] at (1.49,1.52) {$g$};
+\end{tikzpicture}
+\caption{The limit shape $g$ (solid) for $\alpha<1/2$. The dashed curve is $G$, which exceeds $g$ to the left of $c$. For $\alpha\ge1/2$ one has $c=0$ and $g=G$ on $[0,\infty)$.}
+\label{fig:shape}
+\end{figure}
+
+\begin{lemma}\label{lem:lower}
+Fix $A$. With high probability: \textup{(a)} on the full line, $\KF_{0,t}(y,x)\ge tG((x-y)/t)-Ct^{3/5}$ for all $|x|,|y|\le At$; \textup{(b)} on the half-line, for all $0\le x,y\le At$ and all $p\in[c,1]$, $K_{0,t}(y,x)\ge tf(p)+p(x-y)-Ct^{3/5}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:var}, $K_{0,t}(y,x)\ge h_t(x)-h_0(y)$ for every $h_0\in\Hc$ evolved by the same clocks. In (a) take $h=h^p$ and apply Lemma~\ref{lem:conc}. In (b) note that $p\ge c$ gives $\varrho=(1-p)/2\le\alpha$. Keep each wall ring independently with probability $\varrho/\alpha$ and evolve $h^p$ with the thinned clock. The extra rings of the full wall clock can only raise the wedge, so the same inequality holds for $K$. It suffices to use a grid of values of $p$ of mesh $1/t$, including the endpoints.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+Fix $A$. With high probability $\KF_{0,t}(0,x)\le tG(x/t)+Ct^{4/5}$ for all $|x|\le At$.
+\end{lemma}
+
+\begin{proof}
+It is enough to treat $|x|\le t$: a larger $|x|$ follows by moving to the nearest $\pm\lfloor t\rfloor$, since $\KF_{0,t}(0,\cdot)$ is $1$-Lipschitz and $tG(x/t)=|x|$ there. Let $p$ be $x/t$ clipped to $[-1+t^{-1/5},1-t^{-1/5}]$, and let $y$ be the endpoint of the backtrack of $h^p$ from $(x,t)$. By Lemma~\ref{lem:chain}, $|y-x|\le100t$ with high probability. Put $z=(x-y)/t$. Lemma~\ref{lem:var} gives $\KF_{0,t}(y,x)=h^p_t(x)-h^p_0(y)$, which by Lemma~\ref{lem:conc} is $p(x-y)+tf(p)+O(t^{3/5})$. Comparing with Lemma~\ref{lem:lower}(a),
+\[
+ G(z)-f(p)-pz\le Ct^{-2/5}.
+\]
+Since $1-|p|\ge t^{-1/5}$, \eqref{eq:gap} gives $|z-p|\le Ct^{-1/5}$, both for $|z|\le1$ and for $|z|>1$. Hence $|y|\le|x-pt|+t|p-z|\le Ct^{4/5}$. Therefore
+\[
+ \KF_{0,t}(0,x)\le\KF_{0,t}(y,x)+|y|\le px+tf(p)+2|y|+Ct^{3/5}\le tG(x/t)+C't^{4/5}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:wall}
+If $c>0$, then on the half-line $K_{0,t}(0,0)\le tf(c)+Ct^{3/5}$ with high probability.
+\end{lemma}
+
+\begin{proof}
+Now $\alpha<1/2$, and $p=c$ gives $\varrho=\alpha$, so $h=h^c$ uses the actual wall clock. Let $y$ be the endpoint of its backtrack from $(0,t)$; with high probability $y\le100t$. By Lemma~\ref{lem:rev} and then Lemma~\ref{lem:lower}(b), with high probability $K_{0,t}(y',0)\ge tf(c)+cy'-Ct^{3/5}$ for all $0\le y'\le100t$. By Lemmas \ref{lem:var} and \ref{lem:conc},
+\[
+ tf(c)+2t^{3/5}\ge h_t(0)=h_0(y)+K_{0,t}(y,0)\ge 2cy+tf(c)-C't^{3/5}.
+\]
+Hence $y=O(t^{3/5})$, and $K_{0,t}(0,0)\le K_{0,t}(y,0)+y=h_t(0)-h_0(y)+y\le tf(c)+C''t^{3/5}$.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:12}%
+Let $H_t(x)=K_{0,t}(0,x)$ on the half-line. It is the height started from the empty configuration.
+
+\begin{proposition}\label{prop:shape}
+With high probability $\displaystyle\max_{0\le x\le4t}\bigl|H_t(x)-tg(x/t)\bigr|\le Ct^{17/20}$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Lemma~\ref{lem:lower}(b) with $y=0$. For the upper bound fix $x$.
+
+\leavevmode\phantomsection\label{d:13}%
+Put $L=t^{17/20}$ and $D=\lceil200L\rceil$. Let $\tau=t$ if $x/t\ge c$, and $\tau=x/c$ otherwise. Then
+\[
+ tg(x/t)=(t-\tau)f(c)+\tau G(x/\tau),
+\]
+where the last term is zero if $\tau=0$. We first stay at the wall for time $t-\tau$. If $t-\tau\ge L$, Lemma~\ref{lem:wall} bounds $K_{0,t-\tau}(0,0)$ by $(t-\tau)f(c)+Ct^{3/5}$. If $0<t-\tau<L$, then $K_{0,t-\tau}(0,0)$ is at most twice the number of wall rings, hence at most $4L$ with high probability.
+
+It remains to cross from $0$ to $x$ during the last time $\tau$. If $\tau<L$, then $\tau<t$, so $x=c\tau<L$, and $K_{t-\tau,t}(0,x)\le K_{t-\tau,t}(0,0)+x\le5L$ with high probability. If $\tau\ge L$, set $N=\lceil\tau/L\rceil$ and $\ell=\tau/N\in[L/2,L]$, and let $q_k=D+\lfloor kx/N\rfloor$ and $r_k=t-\tau+k\ell$. By the Lipschitz property and Lemma~\ref{lem:var},
+\[
+ K_{t-\tau,t}(0,x)\le 2D+\sum_{k=0}^{N-1}K_{r_k,r_{k+1}}(q_k,q_{k+1}).
+\]
+Extend the clocks to the sites $z\le0$ by independent rate one clocks. Since $q_{k+1}\ge D\ge200\ell$, with high probability there is no chain that reaches the wall, and each term equals $\KF_{r_k,r_{k+1}}(q_k,q_{k+1})$. By translation invariance and Lemma~\ref{lem:upper}, and since $|q_{k+1}-q_k-x/N|\le1$ and $G$ is $1$-Lipschitz, this is at most $\ell G(x/\tau)+1+C\ell^{4/5}$. Summing, we get $\tau G(x/\tau)+O(N+NL^{4/5})$. Here $N\le2\tau/L$, so $NL^{4/5}\le2tL^{-1/5}=2t^{83/100}\le 2L$. Adding the two stages and using Lemma~\ref{lem:var} once more gives $H_t(x)\le tg(x/t)+O(L)$ (Figure~\ref{fig:blocks}). There are only $O(t)$ values of $x$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=0.95cm,font=\small]
+ \draw[->] (0,0)--(9.3,0) node[right] {site};
+ \draw[->] (0,0)--(0,6.7) node[above] {time};
+ \foreach \y in {2,3,4,5,6} \draw[dotted] (0,\y)--(8,\y);
+ \draw[very thick,red!75!black] (0,0)--(0,2);
+ \draw[very thick,dashed] (0,2)--(1.5,2);
+ \draw[very thick,blue!70!black] (1.5,2)--(3,3)--(4.5,4)--(6,5)--(7.5,6);
+ \draw[very thick,dashed] (7.5,6)--(6,6);
+ \foreach \p in {(1.5,2),(3,3),(4.5,4),(6,5),(7.5,6)} \fill \p circle (1.8pt);
+ \fill (0,0) circle (2pt); \fill (6,6) circle (2pt);
+ \node[anchor=east] at (-0.15,2) {$t-\tau$};
+ \node[anchor=east] at (-0.15,6) {$t$};
+ \node[anchor=west] at (0.2,0.9) {wait at the wall};
+ \node[anchor=north] at (0.75,1.92) {$D$};
+ \node[anchor=south] at (6.7,6.08) {$D$};
+ \node[anchor=south] at (6,6.08) {$x$};
+ \draw[decorate,decoration={brace,amplitude=4pt}] (8.2,5)--(8.2,4) node[midway,right=5pt] {$\ell$};
+ \node[anchor=west] at (4.6,2.5) {$N$ blocks away from the wall};
+\end{tikzpicture}
+\caption{The upper bound. Wait at the wall, move out by $D$, cross in short blocks that do not feel the wall, and move back by $D$. The two dashed moves cost at most $D$ each.}
+\label{fig:blocks}
+\end{figure}
+
+\section{Two rows that differ in one particle}\label{sec:paths}
+
+\leavevmode\phantomsection\label{d:14}%
+Fix $i\ge1$. Let $R(t)\ge1$ be the positive site that carries colour $i$ or $-i$ at time $t$, and let $j(t)\in\{i,-i\}$ be that colour. Then $j(t)$ can change only once, from $i$ to $-i$, at a wall ring. So there are a random time $\tau_0$ and a random $j$ with $j(t)=j$ for $t\ge\tau_0$. The site $R(t)$ moves by single steps, using only the clocks at $R(t)$ (to the right) and $R(t)-1$ (to the left, when $R(t)\ge2$).
+
+\begin{lemma}\label{lem:moves}
+Almost surely $\limsup_{t\to\infty}R(t)/t\le1$; for all large integers $n$, $|R(u)-R(n)|\le\log^2n$ for $u\in[n,n+1]$; and for each rational $\delta>0$ and all large integers $n$, $R$ makes at most $8\delta n$ steps during $[n,(1+2\delta)n]$.
+\end{lemma}
+
+\begin{proof}
+Given the past, $R$ steps to the right at rate at most one and steps altogether at rate at most two. So the numbers of such steps in a time interval of length $d$ are stochastically dominated by Poisson variables of means $d$ and $2d$. Apply the Poisson tail bounds and the Borel--Cantelli lemma.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:15}%
+Let $\xi^-_s(x)=\ind\{\eta_s(x)<j\}$ and $\xi^+_s(x)=\ind\{\eta_s(x)\le j\}$ for $x\ge1$, and define
+\[
+ h^\pm_s(y)=H_s(0)+\sum_{x=1}^{y}\bigl(1-2\xi^\pm_s(x)\bigr).
+\]
+Both rows evolve at every bulk ring by the usual exclusion rule. At a wall ring site $1$ may or may not change from empty to occupied, so the rows are not exclusion with a fixed entry rate; only their bulk evolution will be used. The row $\ind\{\eta_s(x)<0\}$, on the other hand, is exactly exclusion with entry rate $\alpha$ started empty, so its height is $H_s$. Each $\xi^\pm_s$ differs from it in at most $i$ sites. Therefore, for $s\ge\tau_0$ (Figure~\ref{fig:rows}),
+\begin{equation}\label{eq:rows}
+ |h^\pm_s(y)-H_s(y)|\le2i,\qquad h^+_s(y)-h^-_s(y)=-2\cdot\ind\{y\ge R(s)\}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.75cm,font=\small]
+ \draw[->] (-0.3,0)--(9.7,0) node[right] {$y$};
+ \draw[very thick,blue!70!black] (0,4)--(1,3)--(2,4)--(3,5)--(4,4)--(5,5)--(6,4)--(7,3)--(8,4)--(9,5);
+ \draw[very thick,dashed,red!75!black] (0,4)--(1,3)--(2,4)--(3,5)--(4,4)--(5,3)--(6,2)--(7,1)--(8,2)--(9,3);
+ \draw[dotted,thick] (5,0)--(5,5.3);
+ \node[anchor=west] at (9.15,5) {$h^-_s$};
+ \node[anchor=west] at (9.15,3) {$h^+_s$};
+ \node at (5,-0.5) {$R(s)$};
+ \node at (0,-0.5) {$0$};
+ \draw[<->] (8,2.15)--(8,3.85);
+ \node[anchor=west] at (8.08,2.75) {$2$};
+\end{tikzpicture}
+\caption{The two heights in \eqref{eq:rows}. They agree to the left of the particle and differ by exactly two from the particle on.}
+\label{fig:rows}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:16}%
+Take $\tau_0\le s<t$, set $d=t-s$, $r=R(t)$ and $n_d=\lceil100d\rceil$, and suppose $r>n_d+2$ and that there is no chain of length $n_d$ from $(r-1,t)$ or $(r,t)$ down to $s$. Extend $h^\pm_s$ and $H_s$ to $y<0$ by the common values $H_s(0)-y$, obtaining $\bar h^\pm,\bar H$ on $\Z$. Put rate one clocks on the sites $z\le0$, independent of everything, and let $u^\pm$ and $u$ be the full-line evolutions of $\bar h^\pm$ and $\bar H$ from $s$ to $t$.
+
+\begin{lemma}\label{lem:bracket}
+Under these assumptions, $|u^\pm-H_t|\le2i$ at $r-1$ and $r$. Let $y_-$ be the endpoint of the backtrack of $\bar h^-$ from $(r-1,t)$, and $y_+$ that of $\bar h^+$ from $(r,t)$. Then $y_\pm\ge1$, $|y_\pm-r|\le n_d+1$, and
+\[
+ y_-<R(s)\le y_+.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chain} and the assumption on chains, the values at $r-1$ and $r$ do not depend on anything at sites $z\le0$. Hence $u=H_t$ there. For $x\ge1$ let $A^\pm(x,\sigma)$ be $h^\pm_s(x)$ plus twice the number of jumps of the row $\xi^\pm$ from $x$ to $x+1$ during $(s,\sigma]$, and let $A^\pm(0,\sigma)=A^\pm(1,\sigma)-1+2\xi^\pm_\sigma(1)$. Then $A^\pm(\cdot,\sigma)$ has the slopes of $\xi^\pm_\sigma$ and obeys the ring rule at every $z\ge1$. It can differ from the full-line recursion only through its values at site $0$, which are not consulted. So $u^\pm=A^\pm(\cdot,t)$ at $r-1$ and $r$, and
+\[
+ u^\pm(r)-u^\pm(r-1)=1-2\xi^\pm_t(r).
+\]
+Since $|\bar h^\pm-\bar H|\le 2i$, the first claim follows from the fact that the evolution does not increase supremum distances. Next, $\bar h^--2\le\bar h^+\le\bar h^-$ everywhere, so $u^--2\le u^+\le u^-$. At $t$ the particle is at $r$, so $\xi^+_t(r)-\xi^-_t(r)=1$, and the displayed identity shows that $(u^+-u^-)(r)=(u^+-u^-)(r-1)-2$. Hence
+\[
+ (u^+-u^-)(r-1)=0,\qquad (u^+-u^-)(r)=-2.
+\]
+The backtracks are chains, which gives the bounds on $y_\pm$. If $y_-\ge R(s)$, then $\bar h^+(y_-)=\bar h^-(y_-)-2$ by \eqref{eq:rows}, and Lemma~\ref{lem:var} would give $u^+(r-1)\le u^-(r-1)-2$, which is false. If $y_+<R(s)$, then $\bar h^-(y_+)=\bar h^+(y_+)$, and Lemma~\ref{lem:var} would give $u^-(r)\le u^+(r)$, which is also false (Figure~\ref{fig:bracket}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=1.05cm,font=\small]
+ \draw[gray] (1.3,0)--(8.6,0); \draw[gray] (1.3,4)--(8.6,4);
+ \node[anchor=east] at (1.2,0) {$s$}; \node[anchor=east] at (1.2,4) {$t$};
+ \draw[very thick] (3.5,0)--(4.0,0.9)--(5.0,1.5)--(5.8,2.3)--(6.9,3.0)--(7.4,3.6)--(8,4);
+ \draw[very thick,blue!70!black] (7,4)--(6.4,3.4)--(6.3,3.0)--(5.2,2.3)--(4.4,1.7)--(3.6,1.2)--(2.3,0);
+ \draw[very thick,dashed,red!75!black] (8,4)--(7.9,3.2)--(7.0,2.5)--(6.7,1.7)--(5.6,1.0)--(4.8,0);
+ \foreach \p in {(2.3,0),(3.5,0),(4.8,0),(7,4),(8,4)} \fill \p circle (1.8pt);
+ \node at (2.3,-0.4) {$y_-$}; \node at (3.5,-0.4) {$R(s)$}; \node at (4.8,-0.4) {$y_+$};
+ \node at (7,4.4) {$r-1$}; \node at (8,4.4) {$r$};
+\end{tikzpicture}
+\caption{The bracketing. Black: the particle. Solid blue: the backtrack of the row without the particle, from $r-1$. Dashed red: the backtrack of the row with it, from $r$. At time $s$ they end on opposite sides of the particle. Only these endpoints matter.}
+\label{fig:bracket}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:17}%
+Now fix rationals $0<\kappa_1<\kappa_2<1$ and $0<\delta<\kappa_1/500$.
+
+\begin{proposition}\label{prop:local}
+Almost surely there are $C$ and $T_0$ such that the following holds. Let $t\ge T_0$ and $s$ be integers with $\delta t/2\le t-s\le2\delta t$ and $\kappa_1t\le R(t)\le\kappa_2t$, and let $p=\max\{c,R(t)/t\}$. Then
+\begin{equation}\label{eq:local}
+ \bigl|R(s)-\bigl(R(t)-p(t-s)\bigr)\bigr|\le Ct^{37/40}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $d=t-s$. Three families of events, indexed by deterministic integers, hold for all large $t$ by the Borel--Cantelli lemma:
+(1) Proposition~\ref{prop:shape} at every time $s$;
+(2) Lemma~\ref{lem:lower}(a) on every interval $[s,t]$ as above, for all $|x|,|y|\le4t$, with duration $d$;
+(3) no chain of length $\lceil100d\rceil$ down to $s$ from any $(x,t)$ with $x\le t$.
+For (2), take $A=8/\delta$. For large $t$ we have $s\ge\tau_0$ and $r=R(t)>\lceil100d\rceil+2$, so Lemma~\ref{lem:bracket} applies. Let $(y,x,k,v)$ be $(y_-,r-1,\bar h^-,u^-)$ or $(y_+,r,\bar h^+,u^+)$, and $z=(x-y)/d$. Note that $1\le y\le4s$.
+
+Since $p\in[c,1]$, \eqref{eq:rows} and (1) give
+\[
+ k(y)\ge H_s(y)-2i\ge sg(y/s)-Ct^{17/20}\ge sf(p)+py-Ct^{17/20}.
+\]
+Also $p$ is a maximiser in the definition of $g(r/t)$, and $x\in\{r-1,r\}$, so by Lemma~\ref{lem:bracket} and (1)
+\[
+ v(x)\le H_t(x)+2i\le tf(p)+px+C't^{17/20}.
+\]
+Subtracting, $\KF_{s,t}(y,x)=v(x)-k(y)\le df(p)+p(x-y)+C''t^{17/20}$. Comparing with (2),
+\[
+ d\,\bigl[G(z)-f(p)-pz\bigr]\le C_1t^{17/20}.
+\]
+Here $0\le p\le\max\{c,\kappa_2\}<1$. By \eqref{eq:gap} the bracket is at least $(1-p)^2/2$ when $|z|>1$, which is impossible for large $t$. Hence $(z-p)^2\le C_2t^{-3/20}$, that is, $|y-(x-pd)|\le C_3t^{37/40}$ (Figure~\ref{fig:gap}). This holds for both $y_-$ and $y_+$, and $y_-<R(s)\le y_+$ (Figure~\ref{fig:tube}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3cm,y=2.6cm,font=\small]
+ \draw[->] (-1.7,-0.6)--(1.75,-0.6) node[right] {$z$};
+ \draw[very thick,blue!70!black] (-1.5,1.5)--(-1,1);
+ \draw[very thick,blue!70!black,domain=-1:1,samples=60] plot (\x,{(1+\x*\x)/2});
+ \draw[very thick,blue!70!black] (1,1)--(1.5,1.5);
+ \draw[very thick,dashed,red!75!black] (-1.5,-0.375)--(1.5,1.125);
+ \draw[<->] (-0.6,0.09)--(-0.6,0.66);
+ \node[anchor=east] at (-0.66,0.38) {gap $(z-p)^2/2$};
+ \node[anchor=east] at (-1.52,1.5) {$G(z)$};
+ \node[anchor=west] at (1.54,1.1) {$f(p)+pz$};
+ \draw[dotted] (0.5,-0.6)--(0.5,0.625);
+ \fill (0.5,0.625) circle (1.8pt);
+ \node at (0.5,-0.75) {$p$}; \node at (-1,-0.75) {$-1$}; \node at (1,-0.75) {$1$};
+ \draw (-1,-0.57)--(-1,-0.63); \draw (1,-0.57)--(1,-0.63);
+\end{tikzpicture}
+\caption{The line $f(p)+pz$ supports $G$ at $z=p$. A starting point whose slope $z$ makes the gap small must have $z$ close to $p$.}
+\label{fig:gap}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.1cm,font=\small]
+ \fill[blue!12] (2.4,0)--(3.6,0)--(8.6,4)--(7.4,4)--cycle;
+ \draw[very thick,dashed,blue!70!black] (3,0)--(8,4);
+ \draw[dotted,thick] (1,0.5)--(8.8,0.5);
+ \draw[dotted,thick] (1,3)--(8.8,3);
+ \draw[very thick] (3.7,0.5)--(3.8,0.9)--(4.4,1.1)--(4.6,1.6)--(5.4,1.8)--(5.5,2.2)--(6.2,2.4)--(6.4,3.0);
+ \fill (8,4) circle (2pt);
+ \node[anchor=south] at (8,4.1) {$(R(t),t)$};
+ \node[anchor=east] at (0.9,4) {$t$};
+ \node[anchor=east] at (0.9,3) {$t-\delta t/2$};
+ \node[anchor=east] at (0.9,0.5) {$t-2\delta t$};
+ \draw[gray] (1,4)--(1.2,4);
+ \node[anchor=west] at (5.4,1.1) {half-width $Ct^{37/40}$};
+ \node[anchor=east] at (4.6,2.35) {line of speed $p$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:local}, with space horizontal and time vertical. Between the two dotted times the particle (black) stays in a narrow tube around the straight line of speed $p=\max\{c,R(t)/t\}$ through its position at time $t$.}
+\label{fig:tube}
+\end{figure}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\leavevmode\phantomsection\label{d:18}%
+Work on a probability one event on which Lemma~\ref{lem:moves} and Proposition~\ref{prop:local} hold for all rational choices. Let $V(t)=R(t)/t$ and $\Delta(t)=ct-R(t)$. Take $t,s$ as in Proposition~\ref{prop:local}. Since $p\ge V(t)$, \eqref{eq:local} gives $R(s)\le V(t)s+Ct^{37/40}$. Since $p\ge c$, it also gives $R(s)\le R(t)-c(t-s)+Ct^{37/40}$. That is,
+\begin{equation}\label{eq:AB}
+ V(s)\le V(t)+C't^{-3/40},\qquad \Delta(t)\le\Delta(s)+Ct^{37/40}.
+\end{equation}
+The first inequality says that the speed can decrease only by a small amount going forward in time.
+
+\paragraph{Existence.} \phantomsection\label{d:19} Suppose that $\liminf V<\limsup V$ along the integers. Choose rationals $\kappa_1<A<B<\kappa_2$ strictly between the two, and a rational $\delta<\kappa_1/500$ with $12\delta<B-A$. There are arbitrarily late integers $n<m$ with $V(n)\ge B$, $V(m)\le A$ and $A<V(k)<B$ for $n<k<m$. By Lemma~\ref{lem:moves}, $V\in[\kappa_1,\kappa_2]$ on $[n,m]$ when $n$ is large. Put $t_0=m$ and $t_{k+1}=t_k-\lfloor\delta t_k\rfloor$ as long as $t_{k+1}\ge n$, and let $u$ be the last term (Figure~\ref{fig:cross}). The times grow geometrically from $u$ to $m$, so the first inequality in \eqref{eq:AB} sums to
+\[
+ V(u)\le V(m)+C_\delta n^{-3/40}.
+\]
+On the other hand $u-\lfloor\delta u\rfloor<n$, so $n\le u\le(1+2\delta)n$. By Lemma~\ref{lem:moves}, $R(u)\ge R(n)-8\delta n$, hence $V(u)\ge (V(n)-8\delta)\,n/u\ge V(n)-10\delta$. Thus $B-10\delta\le A+C_\delta n^{-3/40}$, a contradiction for large $n$. So $V(k)$ has a limit $\lambda$, and by Lemma~\ref{lem:moves} so does $V(t)$ for real $t$; also $\lambda\in[0,1]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1cm,font=\small]
+ \draw[->] (0,0)--(10,0) node[right] {time};
+ \draw[->] (0,0)--(0,4.3) node[above] {$V$};
+ \draw[dashed] (0,1)--(9.4,1); \draw[dashed] (0,3)--(9.4,3);
+ \node[anchor=east] at (-0.1,1) {$A$}; \node[anchor=east] at (-0.1,3) {$B$};
+ \draw[very thick,dashed,red!75!black] (1.5,3.45)--(2.5,2.75)--(3.7,2.35)--(5.2,1.85)--(7.0,1.35)--(8.8,0.6);
+ \foreach \p in {(1.5,3.45),(2.5,2.75),(3.7,2.35),(5.2,1.85),(7.0,1.35),(8.8,0.6)} \fill \p circle (1.9pt);
+ \foreach \x in {1.5,2.5,3.7,5.2,7.0,8.8} \draw (\x,0.08)--(\x,-0.08);
+ \node at (1.5,-0.4) {$n$}; \node at (2.5,-0.4) {$u$}; \node at (8.8,-0.4) {$m$};
+ \node at (6,-0.4) {$\cdots$};
+ \node[anchor=west] at (3.6,3.55) {an excursion that \eqref{eq:AB} forbids};
+\end{tikzpicture}
+\caption{A crossing from above $B$ to below $A$. Stepping back from $m$ in geometric steps, the speed can rise by at most a summable error, and from $u$ to $n$ only a short time remains.}
+\label{fig:cross}
+\end{figure}
+
+\paragraph{Range and rate.} Suppose $0<\lambda<1$ and take $\kappa_1<\lambda<\kappa_2$. Apply \eqref{eq:local} with $s=t-\lfloor\delta t\rfloor$ and divide by $t$: in the limit $\lambda(1-\delta)=\lambda-\delta\max\{c,\lambda\}$. Hence $\lambda\ge c$.
+
+For the upper bound on $V(n)-\lambda$, set $s_0=n$ and $s_{k+1}=\lceil s_k/(1-\delta)\rceil$. The pairs $(t,s)=(s_{k+1},s_k)$ satisfy the hypotheses for large $n$, and summing the first inequality in \eqref{eq:AB} gives $V(n)\le\lambda+Cn^{-3/40}$. For the lower bound there are two cases. If $\lambda>c$, then $p=V(t)$ for large $t$, so \eqref{eq:local} gives $|V(s)-V(t)|\le Ct^{-3/40}$, and the same sum gives $|V(n)-\lambda|\le Cn^{-3/40}$. If $\lambda=c$, fix $T_1$ beyond which \eqref{eq:AB} and $V\in[\kappa_1,\kappa_2]$ hold. Starting at $n_0=n$, let $n_{k+1}=n_k-\lfloor\delta n_k\rfloor$ while $n_k\ge2T_1$, and let $n_K$ be the last term. The second inequality in \eqref{eq:AB} sums to
+\[
+ \Delta(n)\le\Delta(n_K)+C_\delta n^{37/40},\qquad \Delta(n_K)\le 2cT_1,
+\]
+so $V(n)\ge c-C''n^{-3/40}$.
+
+\paragraph{Conclusion.} In all cases $\lambda=\lim R(t)/t$ exists, $\lambda\in\{0\}\cup[c,1]$, and if $0<\lambda<1$ then $R(t)=\lambda t+O(t^{37/40})$, using Lemma~\ref{lem:moves} between integers. After time $\tau_0$, $X_i(t)=R(t)$ if $j=i$ and $X_i(t)=-R(t)$ if $j=-i$. Finally $X_{-i}=-X_i$, and there are countably many $i$. This proves Theorem~\ref{thm:main}.\qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is the true order of $X_i(t)-U_it$ when $0<|U_i|<1$? The exponent $37/40$ comes from crude concentration and two losses in the blocking argument.
+\item Theorem~\ref{thm:main} gives the existence of the speeds that appear in \cite{BT}. Prove the local equilibrium statement \cite[Conjecture 6.10]{BT}, and determine the joint law of $(U_1,U_2)$ conjectured in \cite[Appendix A]{BT}.
+\item Do the speeds exist almost surely for the half-line partially asymmetric process, where particles also exchange in the opposite order at a rate $q\in(0,1)$?
+\item For $\alpha>1/2$ the event $U_1=0$ has positive probability \cite[Theorem 1.6]{BT}. How does $X_1(t)$ behave on this event? Is it tight, and if not, on what scale does it grow?
+\item On the full line, a particle shares its speed with infinitely many others \cite{AAV}. In the half-line process, which colours $k$ satisfy $U_k=U_1$ or $U_k=-U_1$, and how are they distributed?
+\end{enumerate}
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper is at \url{https://github.com/yspennstate/multispecies-tasep-speeds}. No code or data are used in this paper. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex found the argument. Claude (Anthropic) checked it and wrote the paper. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ACG} A. Aggarwal, I. Corwin and P. Ghosal. The ASEP speed process. \arx{2204.05395}.
+\bibitem{AAV} G. Amir, O. Angel and B. Valk\'o. The TASEP speed process. \arx{0811.3706}.
+\bibitem{BT} A. Bufetov and Y. Tian. Stationary measures and boundary correlations for multispecies half-line ASEP. \arx{2610.34530}v1, 2026.
+\bibitem{Chen} K. Chen. The second class particle in the half-line open TASEP. \arx{2409.00554}.
+\bibitem{DZ} D. Dauvergne and L. Zhang. The directed landscape in half-space. \arx{2604.10020}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$\Z^*,\eta_t,\alpha,c$ & Nonzero integers, signed configuration, wall rate and $\max\{0,1-2\alpha\}$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[d:1]{p.~\pageref*{d:1}}}\\[3pt]
+$X_i(t),U_i$ & Position of colour $i$ and its speed. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[d:1]{p.~\pageref*{d:1}}}\\[3pt]
+$z$, clock at $z$ & Bond clock of rate one for $z\ge1$; wall clock for $z=0$. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:2]{p.~\pageref*{d:2}}}\\[3pt]
+$\Lambda,\Hc,\Phi_z,\Ev_{s,t}$ & Half or full line, heights with unit slopes, action of one ring and evolution from $s$ to $t$. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:3]{p.~\pageref*{d:3}}}\\[3pt]
+$\xi,h$ & One-species configuration and its height. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:4]{p.~\pageref*{d:4}}}\\[3pt]
+chain & Alternating neighbouring rings in decreasing time. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:5]{p.~\pageref*{d:5}}}\\[3pt]
+$K_{s,t},\KF_{s,t}$ & Evolved wedge on the half-line and on the full line. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:6]{p.~\pageref*{d:6}}}\\[3pt]
+backtrack & Backward path along which the height is attained. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:7]{p.~\pageref*{d:7}}}\\[3pt]
+$\gamma$, length & Nearest neighbour path and its number of steps. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:8]{p.~\pageref*{d:8}}}\\[3pt]
+high probability & Failure probability below every power of $1/t$. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:9]{p.~\pageref*{d:9}}}\\[3pt]
+$p,\varrho,f,h^p_t$ & Slope, density $(1-p)/2$, flux $(1-p^2)/2$ and stationary height. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:9]{p.~\pageref*{d:9}}}\\[3pt]
+$m,B$, slab, $\tilde h$ & Cutoff distance, ring cutoff, short time interval and truncated height. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:10]{p.~\pageref*{d:10}}}\\[3pt]
+$G,g$ & Limit shapes on the full line and the half-line. & \hyperref[sec:shape]{\S\ref*{sec:shape}} & \mbox{\hyperref[d:11]{p.~\pageref*{d:11}}}\\[3pt]
+$H_t$ & Height started from the empty half-line. & \hyperref[sec:shape]{\S\ref*{sec:shape}} & \mbox{\hyperref[d:12]{p.~\pageref*{d:12}}}\\[3pt]
+$L,D,\tau,N,\ell,q_k,r_k$ & Block scale, shift from the wall, crossing time, number and length of blocks, and their endpoints. & \hyperref[sec:shape]{\S\ref*{sec:shape}} & \mbox{\hyperref[d:13]{p.~\pageref*{d:13}}}\\[3pt]
+$R(t),j,\tau_0$ & Positive site of the followed particle, its eventual colour and the time from which it is fixed. & \hyperref[sec:paths]{\S\ref*{sec:paths}} & \mbox{\hyperref[d:14]{p.~\pageref*{d:14}}}\\[3pt]
+$\xi^\pm_s,h^\pm_s$ & Rows without and with the particle, and their heights. & \hyperref[sec:paths]{\S\ref*{sec:paths}} & \mbox{\hyperref[d:15]{p.~\pageref*{d:15}}}\\[3pt]
+$d,r,n_d,\bar h^\pm,u^\pm,y_\pm$ & Time difference, late position, chain cutoff, extended heights, their evolutions and backtrack endpoints. & \hyperref[sec:paths]{\S\ref*{sec:paths}} & \mbox{\hyperref[d:16]{p.~\pageref*{d:16}}}\\[3pt]
+$\kappa_1,\kappa_2,\delta$ & Bounds for the speed and relative time step. & \hyperref[sec:paths]{\S\ref*{sec:paths}} & \mbox{\hyperref[d:17]{p.~\pageref*{d:17}}}\\[3pt]
+$V,\Delta,\lambda$ & Ratio $R(t)/t$, lag $ct-R(t)$ and limit of $V$. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[d:18]{p.~\pageref*{d:18}}}\\[3pt]
+$A$ (window), $A^\pm$ & Window constant: statements hold for $|x|\le At$; $A^\pm(x,\sigma)$ counts the jumps of the two rows. & \hyperref[sec:paths]{\S\ref*{sec:paths}} & \mbox{\hyperref[d:16]{p.~\pageref*{d:16}}}\\[3pt]
+$A$, $B$, $u$ (existence proof) & Two rational levels strictly between the lower and upper limits of $V$, and the last time used in the argument. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[d:19]{p.~\pageref*{d:19}}}\\[3pt]
+$\E$, $\Prob$, $\mathbb{R}$, $\mathrm{sgn}$, $\ind$, $O(\cdot)$ & Expectation, probability, real line, sign, indicator and order bound. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:9]{p.~\pageref*{d:9}}}\\[3pt]
+$C$, $C'$, $C_i$, $C_\delta$, $c_0$ & Positive constants; the powers of $t$ and $n$ beside them are error sizes. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:9]{p.~\pageref*{d:9}}}\\[3pt]
+$x$, $y$, $v$, $w$, $e$; $s$, $\sigma$; $i$, $k$, $n$ & Sites and a step; times; integer indices. & \hyperref[sec:heights]{\S\ref*{sec:heights}} & \mbox{\hyperref[d:2]{p.~\pageref*{d:2}}}\\[3pt]
+$n_{10}$, $n_{01}$, $\eta_u$, $\eta_v$ & Numbers of adjacent pairs of each form and the two end occupations, in the invariance proof. & \hyperref[sec:conc]{\S\ref*{sec:conc}} & \mbox{\hyperref[d:20]{p.~\pageref*{d:20}}}\\[3pt]
+$t_0$, $t_k$, $s_0$, $s_k$, $n_k$, $n_{k+1}$, $n_K$, $T_0$, $T_1$ & Time sequences, their last term and time thresholds in the final argument. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[d:19]{p.~\pageref*{d:19}}}\\[3pt]
+\bottomrule
+\end{longtable}
+\end{document}
